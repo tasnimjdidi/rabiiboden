@@ -1,0 +1,16 @@
+C:\Users\imedj\tass\backend\src\main\java\com\tass\TassApplication.java
+C:\Users\imedj\tass\backend\src\main\java\com\tass\repository\UserRepository.java
+C:\Users\imedj\tass\backend\src\main\java\com\tass\controller\UserController.java
+C:\Users\imedj\tass\backend\src\main\java\com\tass\service\AuthService.java
+C:\Users\imedj\tass\backend\src\main\java\com\tass\dto\AuthResponse.java
+C:\Users\imedj\tass\backend\src\main\java\com\tass\controller\AuthController.java
+C:\Users\imedj\tass\backend\src\main\java\com\tass\dto\AuthRequest.java
+C:\Users\imedj\tass\backend\src\main\java\com\tass\security\JwtAuthenticationFilter.java
+C:\Users\imedj\tass\backend\src\main\java\com\tass\controller\GlobalExceptionHandler.java
+C:\Users\imedj\tass\backend\src\main\java\com\tass\security\JwtTokenProvider.java
+C:\Users\imedj\tass\backend\src\main\java\com\tass\config\CorsConfig.java
+C:\Users\imedj\tass\backend\src\main\java\com\tass\config\SecurityConfig.java
+C:\Users\imedj\tass\backend\src\main\java\com\tass\dto\LoginRequest.java
+C:\Users\imedj\tass\backend\src\main\java\com\tass\service\UserService.java
+C:\Users\imedj\tass\backend\src\main\java\com\tass\dto\SignupRequest.java
+C:\Users\imedj\tass\backend\src\main\java\com\tass\entity\User.java

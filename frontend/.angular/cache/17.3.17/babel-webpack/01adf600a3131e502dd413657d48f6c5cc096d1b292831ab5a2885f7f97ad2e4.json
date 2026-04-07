@@ -1,0 +1,1 @@
+{"ast":null,"code":"// This file can be replaced during build by using the `fileReplacements` array.\nexport const environment = {\n  production: false,\n  apiUrl: 'http://localhost:8080/api'\n};","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

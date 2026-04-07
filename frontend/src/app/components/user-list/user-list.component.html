@@ -1,0 +1,97 @@
+<div class="container">
+  <h1>User Management System</h1>
+
+  <!-- Error Message -->
+  <div class="message error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Success Message -->
+  <div class="message success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <!-- Add User Form -->
+  <div class="form-section">
+    <h2>Add New User</h2>
+    <form (ngSubmit)="addUser()" #userForm="ngForm">
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input
+          type="text"
+          id="name"
+          placeholder="Enter user name"
+          [(ngModel)]="newUser.name"
+          name="name"
+          class="form-input"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter user email"
+          [(ngModel)]="newUser.email"
+          name="email"
+          class="form-input"
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary" [disabled]="loading">
+        {{ selectedUser ? (loading ? 'Updating...' : 'Update User') : (loading ? 'Adding...' : 'Add User') }}
+      </button>
+      <button *ngIf="selectedUser" type="button" class="btn btn-secondary" (click)="clearForm()" [disabled]="loading">Cancel</button>
+    </form>
+  </div>
+
+  <!-- Users List -->
+  <div class="list-section">
+    <h2>Users List</h2>
+
+    <div *ngIf="loading" class="loading">
+      Loading users...
+    </div>
+
+    <div *ngIf="!loading && users.length === 0" class="no-users">
+      No users found. Create one to get started!
+    </div>
+
+    <table *ngIf="!loading && users.length > 0" class="users-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users" class="user-row">
+          <td>{{ user.id }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>
+            <button
+              type="button"
+              class="btn btn-sm btn-warning"
+              (click)="editUser(user)"
+              [disabled]="loading"
+            >
+              Edit
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm btn-danger"
+              (click)="deleteUser(user.id)"
+              [disabled]="loading"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

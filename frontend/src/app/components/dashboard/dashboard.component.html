@@ -1,0 +1,60 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>Welcome to your Dashboard</h1>
+    <div class="user-info">
+      <span>Hello, {{ currentUser?.name || currentUser?.email }}!</span>
+      <button (click)="logout()" class="btn btn-secondary">Logout</button>
+    </div>
+  </header>
+
+  <div class="dashboard-content">
+    <div class="welcome-card">
+      <h2>🎉 Authentication Successful!</h2>
+      <p>You are now logged in and can access protected content.</p>
+
+      <div class="user-details">
+        <h3>Your Profile</h3>
+        <div class="detail-item">
+          <strong>ID:</strong> {{ currentUser?.id }}
+        </div>
+        <div class="detail-item">
+          <strong>Email:</strong> {{ currentUser?.email }}
+        </div>
+        <div class="detail-item">
+          <strong>Name:</strong> {{ currentUser?.name }}
+        </div>
+      </div>
+    </div>
+
+    <div class="features-card">
+      <h3>Available Features</h3>
+      <ul>
+        <li>✅ Secure JWT Authentication</li>
+        <li>✅ Password Hashing (BCrypt)</li>
+        <li>✅ Protected Routes</li>
+        <li>✅ User Registration</li>
+        <li>✅ Session Management</li>
+        <li>🔄 Password Reset (Coming Soon)</li>
+        <li>🔄 Email Verification (Coming Soon)</li>
+      </ul>
+    </div>
+
+    <div class="api-test-card">
+      <h3>Test Protected API</h3>
+      <p>This demonstrates that your JWT token is being sent with requests:</p>
+      <button (click)="testProtectedApi()" [disabled]="isLoading" class="btn btn-primary">
+        <span *ngIf="isLoading" class="spinner"></span>
+        {{ isLoading ? 'Testing...' : 'Test API Call' }}
+      </button>
+
+      <div *ngIf="apiResponse" class="api-response">
+        <h4>API Response:</h4>
+        <pre>{{ apiResponse | json }}</pre>
+      </div>
+
+      <div *ngIf="apiError" class="error-message">
+        {{ apiError }}
+      </div>
+    </div>
+  </div>
+</div>

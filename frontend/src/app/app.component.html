@@ -1,0 +1,26 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <h3>TASS Application</h3>
+    </div>
+
+    <div class="nav-links" *ngIf="isAuthenticated">
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/users" routerLinkActive="active">Users</a>
+    </div>
+
+    <div class="nav-auth" *ngIf="!isAuthenticated">
+      <a routerLink="/login" class="btn btn-outline">Login</a>
+      <a routerLink="/signup" class="btn btn-primary">Sign Up</a>
+    </div>
+
+    <div class="nav-user" *ngIf="isAuthenticated">
+      <span class="user-greeting">Hello, {{ currentUser?.name || currentUser?.email }}</span>
+      <button (click)="logout()" class="btn btn-secondary">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>

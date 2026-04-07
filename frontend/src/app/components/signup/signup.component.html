@@ -1,0 +1,85 @@
+<div class="signup-container">
+  <div class="signup-card">
+    <h2>Sign Up</h2>
+
+    <form (ngSubmit)="onSubmit()" #signupForm="ngForm" class="signup-form">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          [(ngModel)]="signupData.email"
+          required
+          email
+          #email="ngModel"
+          class="form-control"
+          [class.error]="email.invalid && email.touched">
+
+        <div class="error-message" *ngIf="email.invalid && email.touched">
+          <span *ngIf="email.errors?.['required']">Email is required</span>
+          <span *ngIf="email.errors?.['email']">Please enter a valid email</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="signupData.password"
+          required
+          minlength="6"
+          #password="ngModel"
+          class="form-control"
+          [class.error]="password.invalid && password.touched">
+
+        <div class="error-message" *ngIf="password.invalid && password.touched">
+          <span *ngIf="password.errors?.['required']">Password is required</span>
+          <span *ngIf="password.errors?.['minlength']">Password must be at least 6 characters</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          [(ngModel)]="confirmPassword"
+          required
+          #confirmPasswordInput="ngModel"
+          class="form-control"
+          [class.error]="confirmPasswordInput.invalid && confirmPasswordInput.touched || passwordsDontMatch()">
+
+        <div class="error-message" *ngIf="confirmPasswordInput.invalid && confirmPasswordInput.touched">
+          <span *ngIf="confirmPasswordInput.errors?.['required']">Please confirm your password</span>
+        </div>
+        <div class="error-message" *ngIf="passwordsDontMatch() && confirmPasswordInput.touched">
+          Passwords don't match
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="signupForm.invalid || isLoading || passwordsDontMatch()"
+        class="btn btn-primary">
+        <span *ngIf="isLoading" class="spinner"></span>
+        {{ isLoading ? 'Signing up...' : 'Sign Up' }}
+      </button>
+    </form>
+
+    <div class="auth-links">
+      <a routerLink="/login">Already have an account? Login</a>
+    </div>
+
+    <div class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="success-message" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+  </div>
+</div>
